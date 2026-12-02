@@ -1,11 +1,19 @@
 <template>
     <div>
-        <button>Olá, componente!</button>
+        <button>{{ name }}</button>
     </div>
 </template>
 <script>
 export default {
     name: 'ButtonVue',
+    props: {
+        ['nameButton']: String
+    },
+    data() {
+        return {
+            name: this.nameButton
+        }
+    }
 }
 </script>
 <style scoped>
@@ -22,9 +30,9 @@ button {
     margin: 4px 2px;
     cursor: pointer;
 }
+
 button:hover {
     transform: scale(1.05);
     background-color: #76d079;
 }
 </style>>
-    

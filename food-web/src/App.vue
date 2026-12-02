@@ -31,17 +31,17 @@
         </li>
       </ol>
     </div>
-    <!-- <ButtonVue />
-    <ButtonVue />
-    <ButtonVue />
-    <ButtonVue /> -->
+    <ButtonVue v-for="name in frutas" :key="name.id" :nameButton="name.nome" />
+    <Form />
   </div>
 </template>
 <script>
 import ButtonVue from '../src/components/ButtonVue.vue'
+import Form from './components/Form.vue';
 export default {
   components: {
-    ButtonVue
+    ButtonVue,
+    Form
   },
   data() {
     return {
@@ -60,7 +60,11 @@ export default {
       }, {
         id: 3,
         nome: "Morango"
-      }
+      },
+      {
+        id: 4,
+        nome: "Uva"
+      },
       ]
     }
   },
