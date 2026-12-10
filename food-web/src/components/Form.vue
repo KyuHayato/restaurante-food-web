@@ -8,7 +8,7 @@
             <div class="card-body">
                 <form @submit.prevent="enviarFormulario">
 
-                    <!-- 1. Text & Textarea (Strings) -->
+                    <!-- 1. Text & Textarea -->
                     <div class="mb-3">
                         <label for="titulo" class="form-label fw-bold">Título (Text):</label>
                         <input type="text" id="titulo" class="form-control" v-model="titulo"
@@ -20,55 +20,36 @@
                         <textarea id="descricao" class="form-control" rows="2" v-model="descricao"></textarea>
                     </div>
 
-                    <!-- 2. Select / Dropdown (String única vinda do value) -->
+                    <!-- 2. Select automatizado com v-for -->
                     <div class="mb-3">
                         <label for="curso" class="form-label fw-bold">Curso (Select):</label>
                         <select id="curso" class="form-select" v-model="curso">
-                            <option value="Desenvolvimento de Sistemas">Desenvolvimento de Sistemas</option>
-                            <option value="Redes">Redes</option>
-                            <option value="Jogos Digitais">Jogos Digitais</option>
+                            <option disabled value="">Selecione um curso...</option>
+                            <option v-for="item in cursos" :key="item.id" :value="item.label">
+                                {{ item.nome }}
+                            </option>
                         </select>
                     </div>
 
-                    <!-- 3. Radio Buttons (String única entre várias opções) -->
+                    <!-- 3. Radio Buttons automatizados com v-for -->
                     <div class="mb-3">
                         <label class="form-label fw-bold d-block">Turno (Radio Buttons):</label>
 
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="manha" value="Manhã" v-model="turno" />
-                            <label class="form-check-label" for="manha">Manhã</label>
-                        </div>
-
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="tarde" value="Tarde" v-model="turno" />
-                            <label class="form-check-label" for="tarde">Tarde</label>
-                        </div>
-
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="noite" value="Noite" v-model="turno" />
-                            <label class="form-check-label" for="noite">Noite</label>
+                        <div class="form-check form-check-inline" v-for="item in turnos" :key="item">
+                            <input class="form-check-input" type="radio" :id="'turno-' + item" :value="item"
+                                v-model="turno" />
+                            <label class="form-check-label" :for="'turno-' + item">{{ item }}</label>
                         </div>
                     </div>
 
-                    <!-- 4. Checkboxes (Array de múltiplas escolhas) -->
+                    <!-- 4. Checkboxes automatizados com v-for -->
                     <div class="mb-4">
                         <label class="form-label fw-bold d-block">Tecnologias (Checkboxes):</label>
 
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="vue" value="Vue"
+                        <div class="form-check form-check-inline" v-for="tech in opcoesTecnologias" :key="tech">
+                            <input class="form-check-input" type="checkbox" :id="'tech-' + tech" :value="tech"
                                 v-model="tecnologias" />
-                            <label class="form-check-label" for="vue">Vue</label>
-                        </div>
-
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="node" value="Node"
-                                v-model="tecnologias" />
-                            <label class="form-check-label" for="node">Node</label>
-                        </div>
-
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="checkbox" id="js" value="JS" v-model="tecnologias" />
-                            <label class="form-check-label" for="js">JS</label>
+                            <label class="form-check-label" v-bind:for="'tech-' + tech">{{ tech }}</label>
                         </div>
                     </div>
 
@@ -77,7 +58,7 @@
             </div>
         </div>
 
-        <!-- Painel de visualização em tempo real da reatividade -->
+        <!-- Painel de visualização em tempo real -->
         <div class="alert alert-secondary mt-4">
             <h6 class="fw-bold">Estado Reativo Atual (<code>data</code>):</h6>
             <pre class="mb-0">{{ { titulo, descricao, curso, turno, tecnologias } }}</pre>
@@ -90,23 +71,26 @@ export default {
     name: 'FormularioInputs',
     data() {
         return {
-            // Text e Textarea iniciam como Strings
             titulo: '',
             descricao: 'String normal',
 
-            // Select inicia com o 'value' da option selecionada por padrão
-            curso: 'Redes',
+            // Listas de opções (arrays estáticos para o v-for)
+            cursos: [
+                { id: 1, nome: 'Desenvolvimento de Sistemas', label: 'DS' },
+                { id: 2, nome: 'Redes de Computadores', label: 'Redes' },
+                { id: 3, nome: 'Jogos Digitais', label: 'Jogos Digitais' }
+            ],
+            turnos: ['Manhã', 'Tarde', 'Noite'],
+            opcoesTecnologias: ['Vue', 'Node', 'JS','Python'],
 
-            // Radio inicia com o 'value' do botão marcado por padrão
-            turno: 'Noite',
-
-            // Checkboxes múltiplos OBRIGATORIAMENTE precisam iniciar como Array
+            // Variáveis que guardam as escolhas do usuário (v-model)
+            curso: '', // Inicia já selecionado ou '' para o placeholder
+            turno: '',
             tecnologias: ['Vue', 'JS']
         };
     },
     methods: {
         enviarFormulario() {
-            // Os valores já estão sincronizados no 'this', prontos para envio (ex: Axios/Fetch)
             const payload = {
                 titulo: this.titulo,
                 descricao: this.descricao,
