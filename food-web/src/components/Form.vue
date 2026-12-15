@@ -1,13 +1,14 @@
 <template>
     <div class="container mt-4">
+        <HeaderMain />
         <div class="card shadow-sm">
             <div class="card-header bg-primary text-white">
                 <h5 class="mb-0">Cadastro de Turma e Tecnologias</h5>
             </div>
-
+<HeaderMain />
             <div class="card-body">
                 <form @submit.prevent="enviarFormulario">
-
+ 
                     <!-- 1. Text & Textarea -->
                     <div class="mb-3">
                         <label for="titulo" class="form-label fw-bold">Título (Text):</label>
@@ -64,13 +65,20 @@
             <pre class="mb-0">{{ { titulo, descricao, curso, turno, tecnologias } }}</pre>
         </div>
     </div>
+    <div v-if="mostrar">
+        Elemento invisivel
+    </div>
+    <button @click="mostrar = !mostrar">Mostrar elemento</button>
 </template>
 
 <script>
+import HeaderMain from './Header/HeaderMain.vue';
 export default {
     name: 'FormularioInputs',
+    components: { HeaderMain },
     data() {
         return {
+            mostrar: false,
             titulo: '',
             descricao: 'String normal',
 
@@ -81,13 +89,37 @@ export default {
                 { id: 3, nome: 'Jogos Digitais', label: 'Jogos Digitais' }
             ],
             turnos: ['Manhã', 'Tarde', 'Noite'],
-            opcoesTecnologias: ['Vue', 'Node', 'JS','Python'],
+            opcoesTecnologias: ['Vue', 'Node', 'JS', 'Python'],
 
             // Variáveis que guardam as escolhas do usuário (v-model)
             curso: '', // Inicia já selecionado ou '' para o placeholder
             turno: '',
             tecnologias: ['Vue', 'JS']
         };
+    },
+    mounted() {
+        console.log("Montando")
+    },
+    beforeMount() {
+        console.log("Antes de montar")
+    },
+    beforeCreate() {
+        console.log("antes de criar")
+    },
+    created() {
+        console.log("Criando")
+    },
+    beforeUpdate() {
+        console.log("Antes de atualizar")
+    },
+    updated() {
+        console.log("Atualizando")
+    },
+    unmounted() {
+        alert("Desmontando")
+    },
+    beforeUnmount() {
+        alert("Antes de desmontar")
     },
     methods: {
         enviarFormulario() {
@@ -101,6 +133,9 @@ export default {
 
             console.log('Dados capturados:', payload);
             alert(`Curso: ${this.curso} | Turno: ${this.turno} | Techs: ${this.tecnologias.join(', ')}`);
+        },
+        mostrarAlerta() {
+            console.log("mounted")
         }
     }
 };

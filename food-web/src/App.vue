@@ -31,21 +31,27 @@
         </li>
       </ol>
     </div>
-    <ButtonVue v-for="name in frutas" :key="name.id" :nameButton="name.nome" />
-    <Form />
+    <!-- <ButtonVue v-for="name in frutas" :key="name.id" :nameButton="name.nome" /> -->
+    <!-- <Form /> -->
+    <NewComponent propNome="Maria" :propNumero="12" />
+    <NewComponent propNome="Jose" :propNumero="numero" />
+    <NewComponent :propNome="message" :propNumero="numero + 3" />
   </div>
 </template>
 <script>
 import ButtonVue from '../src/components/ButtonVue.vue'
+import NewComponent from './components/NewComponent.vue';
 import Form from './components/Form.vue';
 export default {
   components: {
     ButtonVue,
-    Form
+    Form,
+    NewComponent
   },
   data() {
     return {
       message: "Teste",
+      numero: 10,
       count: 0,
       labelButton: "Mostrar",
       show: false,
